@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikolas Carruthers · Portfolio</title>
+<meta name="description" content="Nikolas Carruthers is a finance major at San Diego State. He built ParkGuard, an iPhone app that helps San Diego drivers avoid parking tickets.">
+<meta property="og:title" content="Nikolas Carruthers">
+<meta property="og:description" content="Finance major at SDSU. I built ParkGuard after one too many parking tickets.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2316190f'/><text x='16' y='21.5' font-family='monospace' font-size='14' font-weight='600' fill='%23f4f1ea' text-anchor='middle'>NC</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f1ea;
+  --surface: #fbfaf6;
+  --surface-2: #ebe7dc;
+  --ink: #16190f;
+  --ink-2: #4f5245;
+  --ink-3: #8a8b7f;
+  --line: #dcd7c9;
+  --line-2: #c9c3b2;
+  --green: #0e8a56;
+  --green-soft: rgba(14,138,86,.10);
+  --red: #c2412d;
+  --amber: #c98a12;
+  --term-bg: #0d0f0b;
+  --term-ink: #d9dccf;
+  --term-dim: #6f7466;
+  --term-green: #4ade80;
+  --term-amber: #fbbf24;
+  --term-blue: #7dd3fc;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f110c; --surface: #15180f; --surface-2: #1c2016;
+    --ink: #e9e6da; --ink-2: #a9aa9c; --ink-3: #6f7166;
+    --line: #262a1f; --line-2: #343a2b;
+    --green: #34d399; --green-soft: rgba(52,211,153,.10);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f110c; --surface: #15180f; --surface-2: #1c2016;
+  --ink: #e9e6da; --ink-2: #a9aa9c; --ink-3: #6f7166;
+  --line: #262a1f; --line-2: #343a2b;
+  --green: #34d399; --green-soft: rgba(52,211,153,.10);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 70px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--green); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.mono { font-family: var(--mono); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ------------------------- custom cursor: pointer + AI "ghost text" */
+.cur, .ghost { position: fixed; top: 0; left: 0; pointer-events: none; }
+.cur { z-index: 9999; opacity: 0; transition: opacity 150ms ease; will-change: transform; }
+.cur.on { opacity: 1; }
+.cur svg { display: block; width: 26px; height: 26px; transform-origin: 2px 2px; transition: transform 140ms var(--ease-out); overflow: visible; }
+.cur.down svg { transform: scale(.86); }
+.cur .arrow { fill: var(--ink); stroke: var(--bg); stroke-width: 1.4; stroke-linejoin: round; }
+.cur .spark { fill: var(--green); transform-box: fill-box; transform-origin: center; transition: transform 320ms var(--ease-out); }
+.cur.hot .spark { transform: rotate(90deg) scale(1.3); }
+.ghost { z-index: 9998; will-change: transform; }
+.ghost-in {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 8px; white-space: nowrap;
+  font: 500 12px/1.2 var(--mono); color: var(--ink-2);
+  background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line-2);
+  box-shadow: 0 8px 24px -10px rgba(0,0,0,.3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(4px) scale(.97); transform-origin: top left;
+  transition: opacity 160ms ease-out, transform 220ms var(--ease-out), border-color 150ms ease, color 150ms ease;
+}
+.ghost.on .ghost-in { opacity: 1; transform: none; }
+.ghost .txt { transition: opacity 120ms ease, filter 120ms ease; }
+.ghost.swap .txt { opacity: .2; filter: blur(2px); }
+.ghost kbd { font: inherit; font-size: 10.5px; line-height: 1; padding: 3px 5px; border-radius: 4px; border: 1px solid var(--line-2); color: var(--ink-3); }
+.ghost.ok .ghost-in { border-color: var(--green); color: var(--green); }
+@media (hover: hover) and (pointer: fine) { html.cursor-custom, html.cursor-custom * { cursor: none !important; } }
+@media (hover: none), (pointer: coarse) { .cur, .ghost { display: none; } }
+
+/* -------------------------------------------------------------- nav */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background-color 200ms ease, border-color 200ms ease; border-bottom: 1px solid transparent; }
+.nav.scrolled { background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%); border-bottom-color: var(--line); }
+.nav .wrap { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; }
+.brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-family: var(--mono); font-size: 11px; }
+.nav-links { display: flex; gap: 2px; align-items: center; }
+.nav-links a.l { font-size: 14px; color: var(--ink-2); padding: 6px 10px; border-radius: 8px; transition: color 150ms ease, background-color 150ms ease; }
+@media (hover: hover) and (pointer: fine) { .nav-links a.l:hover { color: var(--ink); background: var(--surface-2); } }
+@media (max-width: 760px) { .nav-links a.l { display: none; } }
+
+/* ---------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 11px;
+  font: 500 15px/1 var(--sans); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+  -webkit-tap-highlight-color: transparent; user-select: none; white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.green { background: var(--green); color: #fff; border-color: var(--green); }
+.btn.sm { height: 34px; padding: 0 13px; font-size: 13.5px; border-radius: 9px; }
+.btn .arr { transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--ink-3); }
+  .btn:hover .arr { transform: translateX(2px); }
+}
+
+/* ===================================================== HERO (scroll) */
+.hero-track { position: relative; height: 320vh; }
+.hero-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center;
+  max-width: var(--max); margin: 0 auto; padding: 84px var(--gutter) 40px;
+}
+.hero-copy .who { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 13px 6px 11px; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); position: relative; flex: none; }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 2.4s var(--ease-out) infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(2.7); opacity: 0; } }
+.hero h1 {
+  font-family: var(--display); font-weight: 600; letter-spacing: -.035em; line-height: .98;
+  font-size: clamp(56px, 8.4vw, 112px); margin: 18px 0 20px;
+}
+.hero p.lede { font-size: clamp(16.5px, 1.6vw, 19px); color: var(--ink-2); max-width: 46ch; }
+.hero p.lede b { color: var(--ink); font-weight: 600; }
+.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.cue { margin-top: 34px; display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
+.cue .bar { width: 72px; height: 2px; background: var(--line-2); border-radius: 2px; overflow: hidden; }
+.cue .bar i { display: block; height: 100%; background: var(--green); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+.hero-copy .who { white-space: nowrap; }
+@media (max-width: 1150px) { .hero-copy .who .wide { display: none; } }
+/* Terminal */
+.term {
+  background: var(--term-bg); color: var(--term-ink); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06) inset, 0 40px 80px -30px rgba(10,14,8,.55), 0 0 0 1px rgba(0,0,0,.25);
+  font-family: var(--mono); font-size: clamp(11.5px, 1.05vw, 13.5px); line-height: 1.7;
+  position: relative;
+}
+.term::before { /* glow that warms up as the build completes */
+  content: ""; position: absolute; inset: -40%; pointer-events: none; opacity: var(--glow, 0);
+  background: radial-gradient(40% 35% at 50% 100%, rgba(74,222,128,.22), transparent 70%);
+  transition: opacity 300ms ease;
+}
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.07); position: relative; }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3d34; }
+.term-bar i:nth-child(1) { background: #ff5f57; } .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
+.term-bar span { margin-left: 10px; color: var(--term-dim); font-size: 12px; }
+.term-body { padding: 16px 18px 10px; height: clamp(300px, 46vh, 430px); overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
+.tl { flex: none; white-space: pre-wrap; word-break: break-word; min-height: 1.7em; opacity: 0; transform: translateY(4px); transition: opacity 160ms ease, transform 200ms var(--ease-out); }
+.tl.on { opacity: 1; transform: none; }
+.tl.gone { display: none; }
+.tl .p { color: var(--term-green); }
+.tl.user { color: #fff; }
+.tl.dim { color: var(--term-dim); }
+.tl.ok { color: var(--term-green); }
+.tl.warn { color: var(--term-amber); }
+.tl.blue { color: var(--term-blue); }
+.tl.final { color: #0d0f0b; background: var(--term-green); border-radius: 6px; padding: 2px 8px; margin-top: 4px; font-weight: 500; width: fit-content; }
+.caret { display: inline-block; width: .6em; height: 1.15em; vertical-align: -.2em; background: var(--term-ink); margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.term-status { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.07); position: relative; }
+.term-status div { padding: 10px 16px; border-left: 1px solid rgba(255,255,255,.07); }
+.term-status div:first-child { border-left: 0; }
+.term-status b { display: block; color: #fff; font-weight: 500; font-size: 1.15em; font-variant-numeric: tabular-nums; }
+.term-status small { color: var(--term-dim); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.term-progress { height: 3px; background: rgba(255,255,255,.06); }
+.term-progress i { display: block; height: 100%; background: var(--term-green); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+@media (max-width: 900px) {
+  .hero-track { height: 280vh; }
+  .hero-stage { grid-template-columns: 1fr; align-content: start; gap: 18px; padding-top: 78px; }
+  .hero h1 { font-size: clamp(48px, 15vw, 72px); margin: 12px 0 10px; }
+  .hero p.lede { font-size: 15.5px; }
+  .hero-cta, .cue { display: none; }
+  .term-body { height: 34svh; min-height: 220px; padding: 12px 14px 8px; }
+  .term-status div { padding: 8px 12px; }
+  .term { font-size: 10.5px; line-height: 1.6; }
+  .term-bar { padding: 9px 12px; }
+  .term-body { height: 30svh; min-height: 200px; }
+  .wide { display: none; }
+}
+@media (max-height: 700px) and (min-width: 901px) { .hero h1 { font-size: clamp(48px, 7vw, 84px); } }
+
+/* ------------------------------------------------------------ ticker */
+.ticker { border-block: 1px solid var(--line); background: var(--ink); color: var(--bg); overflow: hidden; font-family: var(--mono); font-size: 13px; }
+.ticker-track { display: inline-flex; white-space: nowrap; animation: marquee 48s linear infinite; padding: 11px 0; }
+.ticker span { padding: 0 22px; display: inline-flex; gap: 8px; align-items: center; }
+.ticker .up { color: #4ade80; }
+.ticker .sep { opacity: .35; padding: 0; }
+@media (hover: hover) { .ticker:hover .ticker-track { animation-play-state: paused; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* --------------------------------------------------- section shells */
+section.s { padding: clamp(72px, 10vw, 120px) 0; }
+.s-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; margin-bottom: clamp(32px, 5vw, 56px); }
+.s-head h2 { font-family: var(--display); font-size: clamp(32px, 4.6vw, 56px); line-height: 1; letter-spacing: -.035em; font-weight: 600; }
+.s-head p { color: var(--ink-2); font-size: 17px; max-width: 44ch; justify-self: end; }
+@media (max-width: 760px) { .s-head { grid-template-columns: 1fr; } .s-head p { justify-self: start; } }
+
+/* Text reveal: words rise in, once */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.split .w > span { display: inline-block; transform: translateY(105%); transition: transform 700ms var(--ease-out); transition-delay: calc(var(--i) * 35ms); }
+.split.in .w > span { transform: none; }
+.fade { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.fade.in { opacity: 1; transform: none; }
+
+/* ========================================== PARKGUARD scroll story */
+#parkguard { background: var(--surface); border-block: 1px solid var(--line); }
+.story { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 6vw, 96px); }
+.phone-col { position: relative; }
+.phone-sticky { position: sticky; top: 12vh; height: 76vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.glow { position: absolute; width: 120%; aspect-ratio: 1; border-radius: 50%; filter: blur(60px); opacity: .55; background: var(--c, #0e8a56); transition: background-color 500ms ease; z-index: 0; top: 50%; left: 50%; translate: -50% -55%; }
+.phone { position: relative; z-index: 1; height: min(64vh, 580px); aspect-ratio: 880 / 1832; filter: drop-shadow(0 30px 40px rgba(0,0,0,.28)); }
+/* Screen rect from the iPhone artwork: 804x1748 at (38, 42) on an 880x1832 canvas */
+.screen { position: absolute; left: 4.318%; top: 2.293%; width: 91.364%; height: 95.415%; border-radius: 11.5% / 5.3%; overflow: hidden; background: #f4f3ef; }
+.phone::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(assets/parkguard/iphone-frame.svg) center / contain no-repeat; z-index: 2; }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: blur(6px); transform: scale(1.03); transition: opacity 320ms ease, filter 320ms ease, transform 420ms var(--ease-out); }
+.screen img.on { opacity: 1; filter: none; transform: none; }
+.rail { position: relative; z-index: 1; display: flex; gap: 6px; }
+.rail i { width: 22px; height: 4px; border-radius: 4px; background: var(--line-2); transition: background-color 250ms ease, width 300ms var(--ease-out); }
+.rail i.on { background: var(--ink); width: 40px; }
+.chapters { padding: 6vh 0; }
+.chapter { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; opacity: .28; transition: opacity 400ms ease; }
+.chapter.on { opacity: 1; }
+.chapter .n { font-family: var(--mono); font-size: 13px; color: var(--green); }
+.chapter h3 { font-family: var(--display); font-size: clamp(34px, 4.4vw, 58px); line-height: 1; letter-spacing: -.035em; font-weight: 600; margin: 14px 0 18px; }
+.chapter p { font-size: 18px; color: var(--ink-2); max-width: 40ch; }
+.chapter p b { color: var(--ink); font-weight: 600; }
+.chapter .inline-shot { display: none; }
+@media (max-width: 900px) {
+  .story { grid-template-columns: 1fr; }
+  .phone-col { display: none; }
+  .chapter { min-height: auto; opacity: 1; padding: 28px 0 44px; }
+  .chapter .inline-shot { display: block; width: min(62%, 240px); height: auto; margin-top: 24px; }
+  .chapter .inline-shot .screen img { opacity: 1; filter: none; transform: none; }
+}
+
+/* By the numbers */
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--bg); margin-top: clamp(48px, 8vw, 104px); }
+.num { padding: clamp(20px, 3vw, 32px); border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+.num:nth-child(3n+1) { border-left: 0; }
+.num:nth-child(-n+3) { border-top: 0; }
+.num .v { font-family: var(--display); font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing: -.04em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.num .k { margin-top: 10px; color: var(--ink-2); font-size: 15px; max-width: 28ch; }
+.num .tag { font-family: var(--mono); font-size: 11.5px; color: var(--green); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+@media (max-width: 760px) {
+  .nums { grid-template-columns: 1fr 1fr; }
+  .num { border-left: 1px solid var(--line) !important; border-top: 1px solid var(--line) !important; }
+  .num:nth-child(odd) { border-left: 0 !important; }
+  .num:nth-child(-n+2) { border-top: 0 !important; }
+}
+.pg-cta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 28px; }
+.pg-cta .note { color: var(--ink-3); font-size: 14px; margin-left: 6px; }
+
+/* --------------------------------------------------------- work */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px;
+  border: 1px solid var(--line); background: var(--surface); overflow: hidden; isolation: isolate;
+  transition: transform 200ms var(--ease-out), border-color 150ms ease;
+}
+.card::before { /* spotlight that follows the mouse */
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 250ms ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--green-soft), transparent 70%);
+}
+@media (hover: hover) and (pointer: fine) { .card:hover::before { opacity: 1; } .card:hover { border-color: var(--line-2); } }
+a.card:active { transform: scale(0.985); }
+.card .top { display: flex; justify-content: space-between; gap: 8px; }
+.card h3 { font-family: var(--display); font-size: 21px; letter-spacing: -.02em; line-height: 1.15; font-weight: 600; }
+.card p { color: var(--ink-2); font-size: 15px; }
+.card .big { margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--line-2); display: flex; align-items: baseline; gap: 10px; }
+.card .big b { font-family: var(--display); font-size: 30px; letter-spacing: -.03em; font-weight: 600; }
+.card .big span { font-size: 13.5px; color: var(--ink-2); line-height: 1.35; }
+@media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+details.archive { margin-top: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+details.archive summary { list-style: none; cursor: pointer; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; font-weight: 500; }
+details.archive summary::-webkit-details-marker { display: none; }
+details.archive summary .chev { color: var(--ink-3); transition: transform 200ms var(--ease-out); }
+details.archive[open] summary .chev { transform: rotate(180deg); }
+.files a { display: grid; grid-template-columns: 60px 1fr auto; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--line); font-size: 15px; transition: background-color 150ms ease; }
+.files a span:first-child { font-family: var(--mono); font-size: 12px; color: var(--ink-3); padding-top: 2px; }
+.files a span:last-child { color: var(--ink-3); }
+@media (hover: hover) and (pointer: fine) { .files a:hover { background: var(--surface-2); } }
+
+/* --------------------------------------------------- experience */
+.xp { border-top: 1px solid var(--line); }
+.xp-row { display: grid; grid-template-columns: 170px 1fr 1.2fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.xp-row .when { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
+.xp-row h3 { font-family: var(--display); font-size: 20px; letter-spacing: -.015em; font-weight: 600; line-height: 1.2; }
+.xp-row h3 span { display: block; font-family: var(--sans); font-size: 14px; color: var(--ink-3); font-weight: 400; letter-spacing: 0; margin-top: 2px; }
+.xp-row p { color: var(--ink-2); font-size: 15.5px; }
+@media (max-width: 760px) { .xp-row { grid-template-columns: 1fr; gap: 6px; } }
+
+/* --------------------------------------- off the desk: a preview of the photo page
+   (same gallery-wall look as photography.html: bone paper, matted color prints, serif) */
+.desk {
+  --wall: #ece4d6; --wall-ink: #1d1a15; --wall-ink-2: #5b554a; --wall-ink-3: #8c8576; --wall-red: #b4462b;
+  background: var(--wall); color: var(--wall-ink); position: relative; isolation: isolate;
+  border-block: 1px solid #d8cebc;
+}
+.desk::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.desk .s-head h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; font-size: clamp(44px, 6.4vw, 84px); line-height: .95; }
+.desk .s-head h2 em { font-style: italic; color: var(--wall-red); }
+.desk .s-head p { color: var(--wall-ink-2); }
+.desk .eyebrow { color: var(--wall-ink-3); }
+.strip-wrap { overflow: hidden; padding: 18px 0 30px; }
+.strip { display: inline-flex; gap: 26px; animation: marquee 80s linear infinite; padding-left: 26px; }
+@media (hover: hover) { .strip-wrap:hover .strip { animation-play-state: paused; } }
+.print {
+  flex: none; display: block; background: #fbf8f2; padding: 9px 9px 0; border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(60,45,20,.06), 0 16px 32px -18px rgba(60,45,20,.5);
+  transform: rotate(var(--r, 0deg)); transition: transform 300ms var(--ease-out), box-shadow 300ms ease;
+}
+.print:nth-child(4n+1) { --r: -1.4deg; } .print:nth-child(4n+2) { --r: .9deg; }
+.print:nth-child(4n+3) { --r: -.5deg; }  .print:nth-child(4n+4) { --r: 1.3deg; }
+.print .frame { display: block; overflow: hidden; background: #e2d9c8; }
+.print img { height: clamp(180px, 24vw, 280px); width: auto; display: block; }
+.print .pcap { display: flex; justify-content: space-between; gap: 14px; padding: 9px 2px 10px; font-family: var(--mono); font-size: 11px; color: var(--wall-ink-3); white-space: nowrap; }
+.print .pcap b { font-weight: 500; color: var(--wall-ink-2); }
+@media (hover: hover) and (pointer: fine) {
+  .print:hover { transform: rotate(0deg) translateY(-6px); box-shadow: 0 1px 1px rgba(60,45,20,.06), 0 26px 40px -20px rgba(60,45,20,.55); }
+}
+.print:active { transform: rotate(0deg) scale(.98); }
+.desk-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 18px; }
+.desk-foot p { color: var(--wall-ink-2); max-width: 56ch; }
+.desk .btn { background: var(--wall-ink); color: var(--wall); border-color: var(--wall-ink); }
+
+/* -------------------------------------------------------- about */
+.about { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 6vw, 80px); }
+.about p { color: var(--ink-2); font-size: 18px; }
+.about p + p { margin-top: 16px; }
+.about p b { color: var(--ink); font-weight: 600; }
+.facts { border-top: 1px solid var(--line); }
+.fact { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.fact span:first-child { font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------ contact */
+.contact { padding: clamp(80px, 12vw, 150px) 0; border-top: 1px solid var(--line); }
+.contact h2 { font-family: var(--display); font-size: clamp(40px, 7.4vw, 104px); line-height: .95; letter-spacing: -.045em; font-weight: 600; max-width: 13ch; }
+.contact h2 em { font-style: normal; color: var(--green); }
+.contact p { color: var(--ink-2); font-size: 18px; margin-top: 22px; max-width: 50ch; }
+.contact .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
+.copy .lbl { display: inline-block; transition: opacity 180ms ease, filter 180ms ease, transform 180ms var(--ease-out); }
+.copy.swap .lbl { opacity: 0; filter: blur(3px); transform: translateY(3px); }
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--ink-3); }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+/* ----------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-track { height: auto; }
+  .hero-stage { position: relative; height: auto; min-height: 100svh; }
+  .live-dot::after, .caret { animation: none; }
+  .ticker-track, .strip { animation: none; }
+  .split .w > span { transform: none; transition: none; }
+  .fade { transform: none; transition: opacity 300ms ease; }
+  .screen img { transform: none; filter: none; }
+  .tl { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark">NC</span>Nikolas Carruthers</a>
+    <div class="nav-links">
+      <a class="l" href="https://nikcarruthers.com/">Home</a>
+      <a class="l" href="#about">About</a>
+      <a class="l" href="#parkguard">ParkGuard</a>
+      <a class="l" href="#work">Work</a>
+      <a class="l" href="#experience">Experience</a>
+      <a class="btn sm" href="files/Nikolas_Carruthers_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<!-- =================================================== HERO -->
+<div class="hero-track hero" id="hero">
+  <div class="hero-stage">
+    <div class="hero-copy">
+      <span class="who"><span class="live-dot"></span><span class="wide">San Diego · SDSU Finance · </span><span>Open to <span class="wide">spring '27 </span>internships + full-time</span></span>
+      <h1>Hi, I'm Nik.</h1>
+      <p class="lede">I'm a finance major at San Diego State, and I graduate in December. <b>This fall I built my own iPhone app</b> and got it on the App Store. Outside of school, I'm on the SDSU Snow Team and I take a lot of photos.</p>
+      <div class="hero-cta">
+        <a class="btn dark" href="#parkguard">See what I've built <span class="arr">↓</span></a>
+        <a class="btn" href="files/Nikolas_Carruthers_Resume.pdf" target="_blank" rel="noopener">Résumé ↓</a>
+      </div>
+      <div class="cue" id="cue"><span>keep scrolling</span><span class="bar"><i></i></span></div>
+    </div>
+
+    <div class="term" id="term" aria-label="About Nik, written as a terminal session">
+      <div class="term-bar"><i></i><i></i><i></i><span>nik@sandiego: ~</span></div>
+      <div class="term-body" id="termBody"></div>
+      <div class="term-status">
+        <div><small>Major</small><b>Finance</b></div>
+        <div><small>Graduating</small><b>Dec 2026</b></div>
+        <div><small>Status</small><b id="sStatus">Building</b></div>
+      </div>
+      <div class="term-progress"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================= TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span>NC <b class="up">▲ GRAD DEC '26</b></span><span class="sep">/</span>
+    <span>SDSU <b class="up">FINANCE B.S.</b></span><span class="sep">/</span>
+    <span>PARKGUARD <b class="up">▲ LIVE</b></span><span class="sep">/</span>
+    <span>AI FELLOW <b class="up">HANDSHAKE</b></span><span class="sep">/</span>
+    <span>SNOW TEAM <b class="up">▲ SDSU</b></span><span class="sep">/</span>
+    <span>STUDY ABROAD <b class="up">BARCELONA '26</b></span><span class="sep">/</span>
+    <span>TICKETS ANALYZED <b class="up">494K</b></span><span class="sep">/</span>
+    <span>TESTS <b class="up">1,300+ ✓</b></span><span class="sep">/</span>
+    <span>TECH SALES CLUB <b class="up">MEMBER</b></span><span class="sep">/</span>
+  </div>
+</div>
+
+<!-- ================================================= ABOUT -->
+<section class="s" id="about" style="padding-bottom:clamp(40px,6vw,72px)">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">About</div>
+      <h2 class="split" style="font-family:var(--display);font-size:clamp(32px,4.6vw,56px);line-height:1;letter-spacing:-.035em;font-weight:600;margin:14px 0 28px">A bit about me.</h2>
+      <p class="fade">Before ParkGuard, I ran my own landscaping business, did marketing for a real estate team at Compass, and sold memberships at the SDSU rec center. I also spent last spring studying in Barcelona.</p>
+      <p class="fade">My finance classes taught me how to build models. <b>ParkGuard is the first time I've used them to make real decisions</b>, like which neighborhoods to launch in and where not to spend money.</p>
+      <p class="fade">I'm happiest when I'm working on something people actually use, and I'm looking for a team where I can keep doing that.</p>
+    </div>
+    <div class="fade">
+      <div class="facts">
+        <div class="fact"><span>School</span><span>San Diego State · B.S. Finance · Dec 2026 · Dean's List</span></div>
+        <div class="fact"><span>Abroad</span><span>Universitat Autònoma de Barcelona, spring 2026</span></div>
+        <div class="fact"><span>Clubs</span><span>Tech Sales Club · Entrepreneurship Society · Finance &amp; Investment Society · Sigma Nu</span></div>
+        <div class="fact"><span>Certified</span><span>Bloomberg Market Concepts · J.P. Morgan IB Simulation</span></div>
+        <div class="fact"><span>Toolkit</span><span class="chips"><span class="chip">Claude Code</span><span class="chip">ChatGPT</span><span class="chip">Swift</span><span class="chip">Python</span><span class="chip">Supabase / SQL</span><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Meta &amp; TikTok Ads</span><span class="chip">SEO</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================== PARKGUARD -->
+<section class="s" id="parkguard">
+  <div class="wrap">
+    <div class="s-head">
+      <div>
+        <div class="eyebrow">What I built this fall</div>
+        <h2 class="split" style="margin-top:14px">I built ParkGuard because I kept getting parking tickets.</h2>
+      </div>
+      <p class="fade">I live on Mission Blvd, which gets more street sweeping tickets than any other street in San Diego. I have six roommates and not everyone fits in the driveway, so the tickets added up. I wanted an app that would just remind me, so I made one.</p>
+    </div>
+
+    <div class="story">
+      <div class="phone-col">
+        <div class="phone-sticky">
+          <div class="glow" id="glow"></div>
+          <div class="phone"><div class="screen" id="screen">
+            <img class="on" src="assets/parkguard/home-parked.jpg" alt="ParkGuard: 11 hours 35 minutes until street sweeping">
+            <img src="assets/parkguard/detail-restriction.jpg" alt="ParkGuard: the street sweeping schedule for this exact curb" loading="lazy">
+            <img src="assets/parkguard/map-walk-to-car.jpg" alt="ParkGuard: walking directions back to the car" loading="lazy">
+          </div></div>
+          <div class="rail" id="rail"><i class="on"></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="chapters">
+        <article class="chapter on" data-c="#0e8a56">
+          <span class="n">01 · The idea</span>
+          <h3>I wanted something that would just remind me.</h3>
+          <p>The idea was simple. You park, walk away, and get a reminder before the street sweeper comes, <b>without ever opening the app.</b> It saves your spot on its own when your phone disconnects from the car.</p>
+          <div class="inline-shot phone"><div class="screen"><img src="assets/parkguard/home-parked.jpg" alt="" loading="lazy"></div></div>
+        </article>
+        <article class="chapter" data-c="#2f7fd0">
+          <span class="n">02 · The build</span>
+          <h3>Building it took about six weeks.</h3>
+          <p>I'm not a CS major, so a lot of this was new to me. I planned out every feature, built it in Swift, and tested it constantly, including driving around San Diego to find bugs. One early version dropped my pin on the freeway, so that got fixed fast. <b>It passed App Review with 48,000+ lines of code and 1,300+ automated tests.</b></p>
+          <div class="inline-shot phone"><div class="screen"><img src="assets/parkguard/detail-restriction.jpg" alt="" loading="lazy"></div></div>
+        </article>
+        <article class="chapter" data-c="#c98a12">
+          <span class="n">03 · The launch</span>
+          <h3>Then I had to get people to actually use it.</h3>
+          <p>I went through <b>494,000+ San Diego parking tickets</b> to figure out which neighborhoods get hit the hardest. Then I built a tool in Python that makes TikTok posts for me, and made QR fliers with their own tracking links so I could see what was working.</p>
+          <div class="inline-shot phone"><div class="screen"><img src="assets/parkguard/map-walk-to-car.jpg" alt="" loading="lazy"></div></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="nums" id="nums">
+      <div class="num"><div class="tag">Time</div><div class="v" data-to="6" data-suffix=" wks">0</div><div class="k">from the first idea to the App Store</div></div>
+      <div class="num"><div class="tag">Code</div><div class="v" data-to="48000" data-suffix="+">0</div><div class="k">lines of code across the iPhone app, Apple Watch and widgets</div></div>
+      <div class="num"><div class="tag">Testing</div><div class="v" data-to="1300" data-suffix="+">0</div><div class="k">automated tests that check the parking rules before every update</div></div>
+      <div class="num"><div class="tag">Research</div><div class="v" data-to="494000" data-suffix="+">0</div><div class="k">San Diego parking tickets I went through ($40.4M in fines)</div></div>
+      <div class="num"><div class="tag">Marketing</div><div class="v" data-to="63" data-suffix="/wk">0</div><div class="k">TikTok posts a week from a Python tool I built (21 per city)</div></div>
+      <div class="num"><div class="tag">Marketing</div><div class="v" data-to="10">0</div><div class="k">neighborhoods with their own QR fliers and tracking links</div></div>
+    </div>
+
+    <div class="pg-cta fade">
+      <a class="btn green" href="https://apps.apple.com/app/id6803620744" target="_blank" rel="noopener">View on the App Store <span class="arr">↗</span></a>
+      <a class="btn" href="https://parkguard.app" target="_blank" rel="noopener">parkguard.app <span class="arr">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================== WORK -->
+<section class="s" id="work">
+  <div class="wrap">
+    <div class="s-head">
+      <div><div class="eyebrow">More work</div><h2 class="split" style="margin-top:14px">Other things I've worked on.</h2></div>
+      <p class="fade">A mix of AI, data and marketing work from a fellowship, school and side projects.</p>
+    </div>
+    <div class="cards">
+      <div class="card fade">
+        <div class="top"><span class="eyebrow">AI evaluation</span><span class="eyebrow">Handshake</span></div>
+        <h3>Handshake AI Fellow</h3>
+        <p>I reviewed financial analyses written by AI, checked them for accuracy and logic, and wrote feedback to help improve the model's answers.</p>
+        <div class="big"><b>LLM</b><span>evaluation on<br>finance tasks</span></div>
+      </div>
+      <a class="card fade" href="files/BetterWild Weekly Performance Analysis.pdf" target="_blank" rel="noopener">
+        <div class="top"><span class="eyebrow">Campaign data</span><span class="eyebrow">PDF ↗</span></div>
+        <h3>BetterWild influencer campaign</h3>
+        <p>I took 200+ raw creator posts and turned them into a weekly report showing which platforms, creators and hooks actually got engagement.</p>
+        <div class="big"><b>5–6×</b><span>higher like rate on<br>TikTok than Instagram</span></div>
+      </a>
+      <a class="card fade" href="https://app.notion.com/p/Growth-DashBoard-38944e13e1e180a393eae7d18f951890?pvs=18" target="_blank" rel="noopener">
+        <div class="top"><span class="eyebrow">Growth ops · mock</span><span class="eyebrow">Notion ↗</span></div>
+        <h3>B2B growth dashboard</h3>
+        <p>A practice project I put together based on SellScale, with a KPI dashboard and a content calendar across a few channels. The numbers are sample data.</p>
+        <div class="big"><b>6</b><span>growth experiments<br>tracked</span></div>
+      </a>
+    </div>
+    <details class="archive fade">
+      <summary><span>Finance models &amp; research <span style="color:var(--ink-3);font-weight:400">· from class · 10 files</span></span><span class="chev">⌄</span></summary>
+      <div class="files">
+        <a href="files/Discounted Cash Flow (DCF) Valuation Model.xlsx"><span>XLSX</span><span>DCF valuation model</span><span>↓</span></a>
+        <a href="files/Portfolio Optimization & Efficient Frontier Analysis.xlsx"><span>XLSX</span><span>Portfolio optimization &amp; efficient frontier</span><span>↓</span></a>
+        <a href="files/Fama-French Factor Analysis of Kellanova Stock Returns.docx"><span>DOCX</span><span>Fama-French factor analysis: Kellanova</span><span>↓</span></a>
+        <a href="files/Capital Market Regression Analysis Dashboard.xlsx"><span>XLSX</span><span>Capital market regression dashboard</span><span>↓</span></a>
+        <a href="files/Full Financial Statement Creation (Including Common Size).xlsx"><span>XLSX</span><span>Full financial statements + common-size</span><span>↓</span></a>
+        <a href="files/ETF Return & Volatility Analysis.xlsx"><span>XLSX</span><span>ETF return &amp; volatility analysis</span><span>↓</span></a>
+        <a href="files/Revenue Growth Projection & Valuation Model.xlsx"><span>XLSX</span><span>Revenue growth projection &amp; valuation</span><span>↓</span></a>
+        <a href="files/The future of global trade.pptx"><span>PPTX</span><span>The future of global trade: AI &amp; automation</span><span>↓</span></a>
+        <a href="files/Crypto Group Analysis and Case Study.pptx"><span>PPTX</span><span>Crypto analysis &amp; case study</span><span>↓</span></a>
+        <a href="files/Museli SAP Simulation Assessment.pptx"><span>PPTX</span><span>Muesli SAP simulation assessment</span><span>↓</span></a>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================= EXPERIENCE -->
+<section class="s" id="experience" style="padding-top:0">
+  <div class="wrap">
+    <div class="s-head"><div><div class="eyebrow">Experience</div><h2 class="split" style="margin-top:14px">Where I've worked.</h2></div></div>
+    <div class="xp">
+      <div class="xp-row fade"><span class="when">Aug 2026 – now</span><h3>Founder &amp; solo builder<span>ParkGuard</span></h3><p>Built and launched an iPhone app, then handled the research and marketing myself.</p></div>
+      <div class="xp-row fade"><span class="when">May – Aug 2026</span><h3>AI Fellow<span>Handshake · remote</span></h3><p>Reviewed AI-generated financial analyses and wrote feedback to help improve the model.</p></div>
+      <div class="xp-row fade"><span class="when">Jul 2024 – Dec 2025</span><h3>Membership Sales<span>Member Services Rep · Aztec Recreation, SDSU</span></h3><p>Sold at least 15 memberships and day passes a day, in person, to students and community members, and regularly beat my monthly sales goals. I talked with 50+ people a day across 2 facilities and turned a lot of walk-ins into sign-ups.</p></div>
+      <div class="xp-row fade"><span class="when">Jun 2021 – Aug 2024</span><h3>Marketing &amp; Admin Assistant<span>Compass Real Estate</span></h3><p>Made and scheduled posts for TikTok, Instagram and Facebook, which grew engagement 35%.</p></div>
+      <div class="xp-row fade"><span class="when">Jun 2021 – Jun 2023</span><h3>Founder<span>Landscaping business</span></h3><p>Handled an $8,000+ budget and built up repeat clients through word of mouth.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== OFF THE DESK -->
+<section class="s desk" id="desk">
+  <div class="wrap">
+    <div class="s-head">
+      <div><div class="eyebrow">Off the desk</div><h2 class="split" style="margin-top:14px">Outside of <em>work.</em></h2></div>
+      <p class="fade">I'm on the SDSU Snow Team, and I take landscape and travel photos on my Sony Alpha. A few of my favorite places so far have been Yosemite, Big Sur, the Sahara and Budapest.</p>
+    </div>
+  </div>
+  <div class="strip-wrap" id="photos">
+    <div class="strip" id="strip">
+      <a class="print" href="photography.html"><span class="frame"><img src="photos/thumbs/DSC00559.jpeg" alt="The Matterhorn, Zermatt. Photo by Nikolas Carruthers" loading="lazy"></span><span class="pcap"><b>The Matterhorn</b><span>Zermatt</span></span></a>
+      <a class="print" href="photography.html"><span class="frame"><img src="photos/thumbs/DSC01559.jpeg" alt="Caravan shadows, Sahara. Photo by Nikolas Carruthers" loading="lazy"></span><span class="pcap"><b>Caravan shadows</b><span>Sahara</span></span></a>
+      <a class="print" href="photography.html"><span class="frame"><img src="photos/thumbs/DSC02469.jpeg" alt="Spring above the Blue Lagoon, Comino. Photo by Nikolas Carruthers" loading="lazy"></span><span class="pcap"><b>Spring above the Blue Lagoon</b><span>Comino</span></span></a>
+      <a class="print" href="photography.html"><span class="frame"><img src="photos/thumbs/DSC02928.jpeg" alt="Etna above the coast, Sicily. Photo by Nikolas Carruthers" loading="lazy"></span><span class="pcap"><b>Etna above the coast</b><span>Sicily</span></span></a>
+      <a class="print" href="photography.html"><span class="frame"><img src="photos/thumbs/DSC04163.jpeg" alt="McWay Falls, Big Sur. Photo by Nikolas Carruthers" loading="lazy"></span><span class="pcap"><b>McWay Falls</b><span>Big Sur</span></span></a>
+      <a class="print" href="photography.html"><span class="frame"><img src="photos/thumbs/DSC05209.jpeg" alt="Tegalalang rice terraces, Bali. Photo by Nikolas Carruthers" loading="lazy"></span><span class="pcap"><b>Tegalalang rice terraces</b><span>Bali</span></span></a>
+      <a class="print" href="photography.html"><span class="frame"><img src="photos/thumbs/DSC06160.jpeg" alt="Midtown at night, New York. Photo by Nikolas Carruthers" loading="lazy"></span><span class="pcap"><b>Midtown at night</b><span>New York</span></span></a>
+      <a class="print" href="photography.html"><span class="frame"><img src="photos/thumbs/DSC09191.jpeg" alt="Winter alpenglow on Half Dome, Yosemite. Photo by Nikolas Carruthers" loading="lazy"></span><span class="pcap"><b>Winter alpenglow on Half Dome</b><span>Yosemite</span></span></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="desk-foot">
+      <p>These are a few of my favorites. Click any of them to see the full gallery, with the camera settings for each shot.</p>
+      <a class="btn" href="photography.html">See all my photos <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2 class="split" style="margin-top:16px">I'd love to <em>hear from you.</em></h2>
+    <p class="fade">I'm looking for a spring 2027 internship or a full-time role, ideally in AI, product or marketing. I'm based in San Diego but open to relocating or working remotely. Email is the best way to reach me.</p>
+    <div class="row fade">
+      <button class="btn dark copy" id="copy" data-email="nikolas.carruthers@gmail.com"><span class="lbl">Copy my email</span></button>
+      <a class="btn" href="https://www.linkedin.com/in/nikolascarruthers" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+      <a class="btn" href="files/Nikolas_Carruthers_Resume.pdf" target="_blank" rel="noopener">Résumé ↓</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Nikolas Carruthers · San Diego</span><span><a href="mailto:nikolas.carruthers@gmail.com">nikolas.carruthers@gmail.com</a> · <a href="tel:+16192511891">(619) 251-1891</a></span></div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+  /* ---------------- custom cursor: a pointer with AI-autocomplete "ghost text" */
+  (function cursor() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.documentElement.classList.add('cursor-custom');
+    const cur = document.createElement('div'); cur.className = 'cur';
+    cur.innerHTML = '<svg viewBox="0 0 26 26" aria-hidden="true">' +
+      '<path class="arrow" d="M2 2 L2 19.5 L6.6 15.2 L9.9 22.6 L13.1 21.2 L9.9 14 L16 14 Z"/>' +
+      '<path class="spark" d="M20 1 L21.1 4.4 L24.5 5.5 L21.1 6.6 L20 10 L18.9 6.6 L15.5 5.5 L18.9 4.4 Z"/></svg>';
+    const ghost = document.createElement('div'); ghost.className = 'ghost';
+    ghost.innerHTML = '<span class="ghost-in"><span class="txt"></span><kbd>⇥</kbd></span>';
+    const txt = ghost.querySelector('.txt');
+    document.body.append(ghost, cur);
+
+    const captions = ["auto-caption: 'nice view' (98% sure)", "auto-caption: 'outdoors' (100% sure)",
+      "auto-caption: 'probably not San Diego'", "auto-caption: 'nature, I think'"];
+    const RULES = [
+      ['a[href*="Resume"]', 'hire_nik()'],
+      ['a[href^="https://apps.apple.com"]', 'install("ParkGuard")  // tests: passing'],
+      ['a[href="https://parkguard.app"]', 'open("parkguard.app")'],
+      ['#copy', 'copy_email()  // confidence: 99.9%'],
+      ['a[href*="linkedin"]', 'connect(nik)'],
+      ['a[href^="mailto"]', 'send_email(nik)'],
+      ['a[href^="tel"]', 'call_nik()  // he picks up'],
+      ['a[href="#parkguard"]', 'scroll --to=parkguard'],
+      ['a.brand', 'cd ~'],
+      ['.nav-links a.l', (el) => 'jump --to=' + el.textContent.trim().toLowerCase()],
+      ['#photos a', (el) => captions[[...el.parentNode.children].indexOf(el) % captions.length]],
+      ['a.card[href*="BetterWild"]', 'open("analysis.pdf")'],
+      ['a.card[href*="notion"]', 'open("dashboard")  // sample data'],
+      ['.card', 'grade: 10/10, no hallucinations'],
+      ['details.archive summary', 'expand legacy_finance/'],
+      ['.files a', 'git checkout finance-era'],
+      ['#term', 'it types itself. keep scrolling ↓'],
+      ['.phone, .inline-shot', 'real screenshot, not a mockup'],
+      ['.num', 'source: the repo, not vibes'],
+      ['a, button', null],
+    ];
+    const suggest = (t) => {
+      for (const [sel, v] of RULES) { const el = t.closest?.(sel); if (el) return { el, text: typeof v === 'function' ? v(el) : v }; }
+      return null;
+    };
+
+    let mx = -100, my = -100, gx = mx, gy = my, shown = false, label = '', idleT, okT, swapT;
+    const setLabel = (t) => {
+      if (t === label) return;
+      const was = label; label = t;
+      clearTimeout(swapT);
+      if (!t) { ghost.classList.remove('on'); return; }
+      if (was && ghost.classList.contains('on')) {
+        ghost.classList.add('swap');
+        swapT = setTimeout(() => { txt.textContent = t; ghost.classList.remove('swap'); }, 90);
+      } else { txt.textContent = t; ghost.classList.add('on'); }
+    };
+    const idle = () => {
+      clearTimeout(idleT);
+      idleT = setTimeout(() => {
+        if (label) return;
+        setLabel('thinking…');
+        idleT = setTimeout(() => label === 'thinking…' && setLabel('suggestion: hire Nik'), 1100);
+      }, 3500);
+    };
+    addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (!shown) { shown = true; gx = mx; gy = my; cur.classList.add('on'); }
+      const s = suggest(e.target);
+      cur.classList.toggle('hot', !!s);
+      if (!ghost.classList.contains('ok')) setLabel(s && s.text ? s.text : '');
+      idle();
+    }, { passive: true });
+    addEventListener('mousedown', () => {
+      cur.classList.add('down');
+      if (label) { clearTimeout(okT); ghost.classList.add('ok'); setLabel('✓ accepted'); okT = setTimeout(() => ghost.classList.remove('ok'), 700); }
+    }, { passive: true });
+    addEventListener('mouseup', () => cur.classList.remove('down'), { passive: true });
+    document.addEventListener('mouseleave', () => { cur.classList.remove('on'); setLabel(''); shown = false; });
+    (function loop() {
+      // the pointer is exact; only the suggestion trails it, with a little spring
+      const k = reduce ? 1 : 0.22; gx += (mx - gx) * k; gy += (my - gy) * k;
+      cur.style.transform = `translate(${mx - 2}px, ${my - 2}px)`;
+      const w = ghost.firstChild.offsetWidth;            // flip to the left near the right edge
+      const left = gx + 20 + w > innerWidth - 12 ? gx - w - 8 : gx + 20;
+      ghost.style.transform = `translate(${left}px, ${gy + 24}px)`;
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+  /* ---------------- nav */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------------- marquees: duplicate so -50% loops seamlessly */
+  ['ticker', 'strip'].forEach((id) => { const t = document.getElementById(id); t.innerHTML += t.innerHTML; });
+
+  /* ================= HERO: scroll writes the build log ================= */
+  const L = [
+    // [kind, text, start, end]  (start/end = scroll progress window; typed kinds type across it)
+    ['dim',  '✻ last login: today · San Diego, CA', -1],
+    ['cmd',  '$ whoami', -1, .04],
+    ['out',  'Nikolas Carruthers · finance @ SDSU · Dec 2026', .06],
+    ['cmd',  '$ cat about.txt', .10, .15],
+    ['out',  'Born and raised in San Diego. I like taking', .17],
+    ['out',  'an idea and seeing it all the way through,', .19],
+    ['out',  "even when it's something I've never done.", .21],
+    ['cmd',  '$ ls ~/built', .27, .32],
+    ['ok',   'parkguard/       iPhone app, live on the App Store', .35],
+    ['blue', 'handshake-ai/    reviewed AI financial analyses', .39],
+    ['blue', 'betterwild/      sorted out 200+ creator posts', .43],
+    ['blue', 'finance-models/  DCF, portfolios, regressions', .47],
+    ['cmd',  '$ ls ~/off-the-clock', .54, .60],
+    ['warn', 'snow-team/  sony-alpha/  barcelona-2026/', .63],
+    ['warn', 'tech-sales-club/  sigma-nu/', .66],
+    ['cmd',  '$ cat now.txt', .72, .78],
+    ['final','✓ Open to spring 2027 internships + full-time', .86],
+    ['dim',  '  AI, product or marketing · open to relocating', .90],
+  ];
+  const body = document.getElementById('termBody');
+  const rows = L.map(([kind, text]) => {
+    const d = document.createElement('div');
+    d.className = 'tl ' + (kind === 'cmd' || kind === 'out' ? '' : kind);
+    body.appendChild(d); return d;
+  });
+  const caret = document.createElement('span'); caret.className = 'caret';
+  const hero = document.getElementById('hero');
+  const term = document.getElementById('term');
+  const cue = document.getElementById('cue');
+  const sStatus = document.getElementById('sStatus');
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+  let target = 0, cur = 0, last = -1;
+  const measure = () => {
+    const r = hero.getBoundingClientRect();
+    const span = hero.offsetHeight - innerHeight;
+    target = span > 0 ? clamp01(-r.top / span) : 1;
+  };
+  function render(p) {
+    let caretRow = null;
+    L.forEach(([kind, text, a, b], i) => {
+      const row = rows[i];
+      const typed = (kind === 'cmd' || kind === 'user');
+      if (p < a) { row.classList.remove('on'); row.textContent = ''; row.classList.add('gone'); return; }
+      row.classList.remove('gone'); row.classList.add('on');
+      if (typed) {
+        const t = clamp01((p - a) / (b - a));
+        const n = Math.round(text.length * t);
+        row.innerHTML = '';
+        if (kind === 'cmd') { const s = document.createElement('span'); s.className = 'p'; s.textContent = text.slice(0, Math.min(n, 1)); row.appendChild(s); row.append(text.slice(1, n)); }
+        else row.textContent = text.slice(0, n);
+        if (t < 1) caretRow = row;
+      } else {
+        row.textContent = text;
+      }
+    });
+    if (!caretRow) caretRow = [...rows].reverse().find((r) => r.classList.contains('on'));
+    if (caretRow && p < .99) caretRow.appendChild(caret); else caret.remove();
+
+    const open = p >= .88;
+    if (sStatus.dataset.open !== String(open)) { sStatus.dataset.open = open; sStatus.textContent = open ? 'Open to work' : 'Building'; sStatus.style.color = open ? 'var(--term-green)' : ''; }
+    term.style.setProperty('--p', p.toFixed(4));
+    term.style.setProperty('--glow', clamp01((p - .85) / .1).toFixed(3));
+    cue.style.setProperty('--p', p.toFixed(4));
+  }
+  if (reduce) { render(1); }
+  else {
+    measure(); addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure);
+    (function tick() {
+      cur += (target - cur) * 0.16;           // spring-ish follow so typing glides, not jumps
+      if (Math.abs(target - cur) < 0.0005) cur = target;
+      if (cur !== last) { render(cur); last = cur; }
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  /* ================= split headings into words ================= */
+  document.querySelectorAll('.split').forEach((h) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach((w) => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.append(w); return; }
+            const o = document.createElement('span'); o.className = 'w';
+            const s = document.createElement('span'); s.textContent = w; s.style.setProperty('--i', i++);
+            o.appendChild(s); frag.appendChild(o);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1) walk(c);
+      });
+    };
+    walk(h);
+  });
+
+  /* ================= reveal on scroll, once ================= */
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.fade, .split').forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('fade'));
+    const i = sibs.indexOf(el); if (i > 0) el.style.transitionDelay = Math.min(i, 5) * 60 + 'ms';
+    io.observe(el);
+  });
+
+  /* ================= ParkGuard chapters drive the phone ================= */
+  const chapters = [...document.querySelectorAll('.chapter')];
+  const shots = [...document.querySelectorAll('#screen img')];
+  const dots = [...document.querySelectorAll('#rail i')];
+  const glow = document.getElementById('glow');
+  const setChapter = (i) => {
+    chapters.forEach((c, j) => c.classList.toggle('on', i === j));
+    shots.forEach((s, j) => s.classList.toggle('on', i === j));
+    dots.forEach((d, j) => d.classList.toggle('on', i === j));
+    glow.style.background = chapters[i].dataset.c;
+  };
+  const cio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) setChapter(chapters.indexOf(e.target));
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  chapters.forEach((c) => cio.observe(c));
+
+  /* ================= count-up numbers ================= */
+  const nio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; nio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.to, suf = el.dataset.suffix || '';
+    if (reduce) { el.textContent = fmt(to) + suf; return; }
+    const t0 = performance.now(), D = 1100;
+    (function step(t) {
+      const k = clamp01((t - t0) / D);
+      el.textContent = fmt(to * ease(k)) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }), { threshold: .6 });
+  document.querySelectorAll('.num .v').forEach((v) => nio.observe(v));
+
+  /* ================= card spotlight ================= */
+  document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermove', (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  /* ================= copy email ================= */
+  const copy = document.getElementById('copy'), lbl = copy.querySelector('.lbl'); let tm;
+  const swap = (t) => { copy.classList.add('swap'); setTimeout(() => { lbl.textContent = t; copy.classList.remove('swap'); }, 130); };
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(copy.dataset.email); } catch { location.href = 'mailto:' + copy.dataset.email; return; }
+    clearTimeout(tm); swap('Copied ✓'); tm = setTimeout(() => swap('Copy my email'), 1800);
+  });
+})();
+</script>
+</body>
+</html>

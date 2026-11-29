@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photos · Nikolas Carruthers</title>
+<meta name="description" content="Landscape and travel photos by Nikolas Carruthers, shot on a Sony A7 III: Yosemite, the High Sierra, Big Sur, Morocco, Sicily, Malta, Bali, Spain, the Alps and New York.">
+<meta property="og:title" content="Photos · Nikolas Carruthers">
+<meta property="og:description" content="Some of my favorite photos from the last few years.">
+<meta property="og:image" content="photos/DSC09191.jpeg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2316190f'/><text x='16' y='21.5' font-family='monospace' font-size='14' font-weight='600' fill='%23f4f1ea' text-anchor='middle'>NC</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* gallery wall: warm bone paper, prints with a white mat */
+  --bg: #ece4d6; --surface: #f6f1e8; --surface-2: #e2d9c8; --mat: #fbf8f2;
+  --ink: #1d1a15; --ink-2: #5b554a; --ink-3: #8c8576;
+  --line: #d8cebc; --line-2: #c6baa4;
+  --green: #b4462b;   /* accent: darkroom safelight red */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --display: "Instrument Serif", ui-serif, Georgia, serif;
+  --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --max: 1320px;
+  --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html.lb-open { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--green); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+/* subtle film grain over everything */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------ cursor (same as home) */
+.cur, .ghost { position: fixed; top: 0; left: 0; pointer-events: none; }
+.cur { z-index: 9999; opacity: 0; transition: opacity 150ms ease; will-change: transform; }
+.cur.on { opacity: 1; }
+.cur svg { display: block; width: 26px; height: 26px; transform-origin: 2px 2px; transition: transform 140ms var(--ease-out); overflow: visible; }
+.cur.down svg { transform: scale(.86); }
+.cur .arrow { fill: var(--ink); stroke: var(--bg); stroke-width: 1.4; stroke-linejoin: round; }
+.cur .spark { fill: var(--green); transform-box: fill-box; transform-origin: center; transition: transform 320ms var(--ease-out); }
+.cur.hot .spark { transform: rotate(90deg) scale(1.3); }
+.ghost { z-index: 9998; will-change: transform; }
+.ghost-in {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 8px; white-space: nowrap;
+  font: 500 12px/1.2 var(--mono); color: var(--ink-2);
+  background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line-2);
+  box-shadow: 0 8px 24px -10px rgba(0,0,0,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(4px) scale(.97); transform-origin: top left;
+  transition: opacity 160ms ease-out, transform 220ms var(--ease-out), border-color 150ms ease, color 150ms ease;
+}
+.ghost.on .ghost-in { opacity: 1; transform: none; }
+.ghost .txt { transition: opacity 120ms ease, filter 120ms ease; }
+.ghost.swap .txt { opacity: .2; filter: blur(2px); }
+.ghost kbd { font: inherit; font-size: 10.5px; line-height: 1; padding: 3px 5px; border-radius: 4px; border: 1px solid var(--line-2); color: var(--ink-3); }
+.ghost.ok .ghost-in { border-color: var(--green); color: var(--green); }
+@media (hover: hover) and (pointer: fine) { html.cursor-custom, html.cursor-custom * { cursor: none !important; } }
+@media (hover: none), (pointer: coarse) { .cur, .ghost { display: none; } }
+
+/* ------------------------------------------------------------- nav */
+.nav { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--line); }
+.nav-top { height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.back { display: inline-flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 600; }
+.back .brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-family: var(--mono); font-size: 11px; transition: transform 200ms var(--ease-out); }
+.back .arr { color: var(--ink-3); transition: transform 200ms var(--ease-out), color 150ms ease; }
+@media (hover: hover) and (pointer: fine) { .back:hover .arr { transform: translateX(-3px); color: var(--ink); } }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px; border-radius: 9px;
+  font: 500 13.5px/1 var(--sans); border: 1px solid var(--line-2); color: var(--ink);
+  transition: transform 160ms var(--ease-out), border-color 150ms ease, background-color 150ms ease; user-select: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn.lg { height: 42px; padding: 0 18px; font-size: 15px; border-radius: 11px; }
+.btn.light { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { border-color: var(--ink-3); } }
+
+/* chips: one per place, the active one follows the scroll */
+.chips-wrap { position: relative; }
+.chips { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 0 0 10px; position: relative; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  position: relative; z-index: 1; flex: none; padding: 6px 11px; border-radius: 8px; font-size: 13px; color: var(--ink-3);
+  transition: color 200ms ease; white-space: nowrap;
+}
+.chip[aria-current="true"] { color: var(--ink); }
+.chip:active { transform: scale(.97); }
+.chips .pill { position: absolute; z-index: 0; top: 0; left: 0; height: calc(100% - 10px); border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line-2); transition: transform 300ms var(--ease-out), width 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .chip:hover { color: var(--ink-2); } }
+
+/* ------------------------------------------------------------ hero */
+.hero { padding: clamp(56px, 9vw, 120px) 0 clamp(40px, 6vw, 72px); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 72px); align-items: end; }
+.hero h1 { font-family: var(--display); font-weight: 400; letter-spacing: -.02em; line-height: .9; font-size: clamp(64px, 12vw, 176px); margin-top: 10px; }
+.hero h1 em { font-style: italic; color: var(--green); }
+.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+.hero h1 .w > span { display: inline-block; transform: translateY(105%); animation: up 800ms var(--ease-out) forwards; }
+.hero h1 .w:nth-child(2) > span { animation-delay: 70ms; }
+.hero h1 .w:nth-child(3) > span { animation-delay: 140ms; }
+@keyframes up { to { transform: none; } }
+.hero p { color: var(--ink-2); font-size: 18px; max-width: 46ch; }
+.stats { display: flex; gap: 28px; margin-top: 24px; flex-wrap: wrap; }
+.stats b { display: block; font-family: var(--display); font-size: 40px; font-weight: 400; letter-spacing: -.01em; color: var(--ink); line-height: 1.1; }
+.stats span { font-size: 13px; color: var(--ink-3); }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+
+/* -------------------------------------------------------- sections */
+.place { padding: clamp(40px, 6vw, 72px) 0; border-top: 1px solid var(--line); }
+.place-head { display: grid; grid-template-columns: 60px 1fr auto; gap: 16px; align-items: baseline; margin-bottom: 24px; }
+.place-head .n { font-family: var(--mono); font-size: 13px; color: var(--green); }
+.place-head h2 { font-family: var(--display); font-size: clamp(38px, 5vw, 64px); letter-spacing: -.01em; font-weight: 400; line-height: 1; }
+.place-head .region { display: block; font-family: var(--sans); font-size: 15px; letter-spacing: 0; font-weight: 400; color: var(--ink-3); margin-top: 6px; }
+.place-head .count { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
+@media (max-width: 600px) { .place-head { grid-template-columns: 1fr auto; } .place-head .n { display: none; } }
+
+.grid { columns: 3 320px; column-gap: 18px; }
+.tile .frame { display: block; position: relative; overflow: hidden; background: var(--surface-2); }
+.tile {
+  display: block; width: 100%; margin: 0 0 18px; break-inside: avoid; position: relative; border-radius: 2px;
+  background: var(--mat); padding: 8px; text-align: left;
+  box-shadow: 0 1px 1px rgba(60,45,20,.06), 0 14px 30px -18px rgba(60,45,20,.45);
+  clip-path: inset(0 0 100% 0); transition: clip-path 900ms var(--ease-in-out);
+}
+.tile.in { clip-path: inset(0 0 0 0); }
+.tile img { width: 100%; height: auto; opacity: 0; filter: blur(8px); transform: scale(1.06); transition: opacity 500ms ease, filter 600ms ease, transform 900ms var(--ease-out); }
+.tile.loaded img { opacity: 1; filter: none; transform: none; }
+.tile .cap {
+  position: absolute; inset: auto 0 0 0; padding: 40px 14px 12px; display: flex; justify-content: space-between; align-items: end; gap: 10px;
+  background: linear-gradient(transparent, rgba(0,0,0,.7)); color: #fff; font-size: 14px; line-height: 1.3;
+  opacity: 0; transform: translateY(6px); transition: opacity 200ms ease, transform 250ms var(--ease-out);
+}
+.tile .cap small { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.7); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .cap, .tile:focus-visible .cap { opacity: 1; transform: none; }
+  .tile.loaded:hover img { transform: scale(1.025); transition: transform 600ms var(--ease-out); }
+}
+@media (hover: none) { .tile .cap { opacity: 1; transform: none; padding-top: 28px; font-size: 13px; } .tile .cap small { display: none; } }
+.tile:active { transform: scale(.99); transition: transform 150ms var(--ease-out), clip-path 900ms var(--ease-in-out); }
+
+/* ------------------------------------------------------------ outro */
+.outro { padding: clamp(72px, 10vw, 140px) 0; border-top: 1px solid var(--line); }
+.outro h2 { font-family: var(--display); font-size: clamp(44px, 7vw, 104px); letter-spacing: -.015em; line-height: .95; font-weight: 400; max-width: 14ch; }
+.outro h2 em { font-style: italic; color: var(--green); }
+.outro p { color: var(--ink-2); font-size: 18px; margin-top: 18px; max-width: 50ch; }
+.outro .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.copy .lbl { display: inline-block; transition: opacity 180ms ease, filter 180ms ease, transform 180ms var(--ease-out); }
+.copy.swap .lbl { opacity: 0; filter: blur(3px); transform: translateY(3px); }
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--ink-3); font-size: 13px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ---------------------------------------------------------- lightbox */
+.lb { position: fixed; inset: 0; z-index: 100; display: none; --ink: #f3eee4; --ink-2: #bdb6a8; --ink-3: #8c8577; --line-2: #3b372f; --surface: #1d1b17; --bg: #0f0e0b; color: var(--ink); }
+.lb.open { display: block; }
+.lb-bg { position: absolute; inset: 0; background: rgba(16,14,11,.96); opacity: 0; transition: opacity 260ms ease; }
+.lb.show .lb-bg { opacity: 1; }
+.lb-stage { position: absolute; inset: 0 0 116px 0; display: grid; place-items: center; padding: 64px clamp(12px, 6vw, 96px) 12px; touch-action: none; }
+.lb-img { display: block; border-radius: 4px; transform-origin: 0 0; will-change: transform; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); user-select: none; -webkit-user-drag: none; }
+.lb-img.fade { transition: opacity 140ms ease, filter 140ms ease; opacity: 0; filter: blur(6px); }
+.lb-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 116px; padding: 18px clamp(16px, 6vw, 96px) 24px;
+  display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+  opacity: 0; transform: translateY(8px); transition: opacity 200ms ease, transform 260ms var(--ease-out);
+}
+.lb.show .lb-bar, .lb.show .lb-top { opacity: 1; transform: none; }
+.lb-cap h3 { font-family: var(--display); font-size: clamp(24px, 2.8vw, 32px); letter-spacing: 0; font-weight: 400; line-height: 1.1; }
+.lb-cap p { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+.lb-cap .exif { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+.lb-nav { display: flex; gap: 8px; align-items: center; }
+.lb-count { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); margin-right: 8px; font-variant-numeric: tabular-nums; }
+.lb-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-2); display: grid; place-items: center; transition: transform 160ms var(--ease-out), border-color 150ms ease, background-color 150ms ease; }
+.lb-btn:active { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .lb-btn:hover { border-color: var(--ink-3); background: var(--surface); } }
+.lb-top { position: absolute; top: 0; left: 0; right: 0; height: 64px; padding: 0 clamp(12px, 3vw, 28px); display: flex; justify-content: space-between; align-items: center; opacity: 0; transition: opacity 200ms ease; }
+.lb-top .eyebrow { color: var(--ink-3); }
+@media (max-width: 600px) {
+  .lb-stage { inset: 0 0 184px 0; padding: 56px 8px 8px; }
+  .lb-bar { height: 184px; grid-template-columns: 1fr; gap: 12px; padding-bottom: max(20px, env(safe-area-inset-bottom)); align-content: end; }
+  .lb-nav { justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .w > span { animation: none; transform: none; }
+  .tile { clip-path: none; transition: none; }
+  .tile img { filter: none; transform: none; transition: opacity 300ms ease; }
+  .lb-img.fade { filter: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-top">
+      <a class="back" href="index.html"><span class="arr">←</span><span class="brand-mark">NC</span><span>Nikolas Carruthers</span></a>
+      <a class="btn" href="files/Nikolas_Carruthers_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+    <div class="chips-wrap"><div class="chips" id="chips"><span class="pill" aria-hidden="true"></span></div></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Photos · Sony A7 III</div>
+      <h1 aria-label="Places I've been."><span class="w"><span>Places</span></span> <span class="w"><span>I've</span></span> <span class="w"><span><em>been.</em></span></span></h1>
+    </div>
+    <div>
+      <p>I've been taking photos since 2020, mostly on trips and during my semester in Barcelona. These are some of my favorites. Click any photo to see it bigger, along with the camera settings I used.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+  <div id="places"></div>
+</main>
+
+<section class="outro">
+  <div class="wrap">
+    <div class="eyebrow">Thanks for looking</div>
+    <h2 style="margin-top:14px">Want to talk photos, or <em>anything else?</em></h2>
+    <p>I'm always happy to hear from people. Email is the best way to reach me.</p>
+    <div class="row">
+      <button class="btn lg light copy" id="copy" data-email="nikolas.carruthers@gmail.com"><span class="lbl">Copy my email</span></button>
+      <a class="btn lg" href="index.html">Back to my site</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Nikolas Carruthers · San Diego</span><span>All photos shot by me on a Sony A7 III</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-bg" id="lbBg"></div>
+  <div class="lb-top"><span class="eyebrow" id="lbPlace"></span><button class="lb-btn" id="lbClose" aria-label="Close">✕</button></div>
+  <div class="lb-stage" id="lbStage"><img class="lb-img" id="lbImg" alt=""></div>
+  <div class="lb-bar">
+    <div class="lb-cap"><h3 id="lbTitle"></h3><p id="lbLoc"></p><div class="exif" id="lbExif"></div></div>
+    <div class="lb-nav"><span class="lb-count" id="lbCount"></span><button class="lb-btn" id="lbPrev" aria-label="Previous photo">←</button><button class="lb-btn" id="lbNext" aria-label="Next photo">→</button></div>
+  </div>
+</div>
+
+<script>
+/*
+ * HOW TO ADD PHOTOS
+ * 1. Put the full-size JPEG (about 1600px on the long side) in photos/.
+ * 2. Make a smaller copy for the grid:  sips -Z 900 photos/NAME.jpeg --out photos/thumbs/NAME.jpeg
+ * 3. Add it to a place below: {f: file, c: caption, l: location, w: width, h: height, x: camera settings, lens: lens}
+ */
+const PLACES = [{"id": "yosemite","title": "Yosemite","region": "California, USA","photos": [{"f": "DSC09218.jpeg","c": "Tunnel View above the fog","l": "Yosemite Valley","w": 1600,"h": 1066,"x": "50mm · f/9 · 1/500s · ISO 800","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC09191.jpeg","c": "Winter alpenglow on Half Dome","l": "Yosemite","w": 1600,"h": 1066,"x": "31mm · f/7.1 · 1/160s · ISO 800","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC09118.jpeg","c": "On the granite edge","l": "Yosemite rim","w": 1600,"h": 1066,"x": "29mm · f/9 · 1/60s · ISO 800","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC09183.jpeg","c": "Last sun over the valley","l": "Yosemite","w": 1600,"h": 1066,"x": "28mm · f/7.1 · 1/160s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC09106.jpeg","c": "Half Dome in winter","l": "Glacier Point","w": 1600,"h": 1066,"x": "49mm · f/9 · 1/2000s · ISO 500","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC04397.jpeg","c": "Spring runoff from Tunnel View","l": "Yosemite Valley","w": 1600,"h": 1066,"x": "48mm · f/5.6 · 1/640s · ISO 100","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC04717.jpeg","c": "El Capitan at dusk","l": "El Capitan Meadow","w": 1600,"h": 1066,"x": "28mm · f/6.3 · 1/3s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC09663.jpeg","c": "Campfire in the snow","l": "Yosemite backcountry","w": 1600,"h": 1066,"x": "28mm · f/2.8 · 1/15s · ISO 12800","lens": "Sony E 28-75mm F2.8-2.8"}]},{"id": "sierra","title": "High Sierra","region": "Tioga Pass & the backcountry","photos": [{"f": "DSC06592.jpeg","c": "Alpenglow reflections","l": "Tioga Pass","w": 1600,"h": 1066,"x": "43mm · f/11 · 1/160s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06633.jpeg","c": "Casting at golden hour","l": "Tuolumne River","w": 1600,"h": 1066,"x": "45mm · f/10 · 1/50s · ISO 320","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06655.jpeg","c": "A buck crossing the shallows","l": "High Sierra","w": 1600,"h": 1066,"x": "70mm · f/10 · 1/100s · ISO 320","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06430.jpeg","c": "Trail along the lakeshore","l": "High Sierra","w": 1600,"h": 1066,"x": "29mm · f/11 · 1/50s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06523.jpeg","c": "Wildflowers at the water's edge","l": "High Sierra","w": 1066,"h": 1600,"x": "28mm · f/10 · 1/1250s · ISO 800","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC04537.jpeg","c": "Mirror lake at first light","l": "High Sierra","w": 1600,"h": 1066,"x": "28mm · f/4.5 · 1/8000s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06839.jpeg","c": "Twilight over the pass","l": "Tioga Pass","w": 1600,"h": 1066,"x": "28mm · f/10 · 1/60s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06381.jpeg","c": "The Milky Way from camp","l": "High Sierra","w": 1600,"h": 1066,"x": "29mm · f/3.5 · 8s · ISO 25600","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06554.jpeg","c": "Emerald water beneath the cirque","l": "High Sierra","w": 1600,"h": 1066,"x": "28mm · f/11 · 1/50s · ISO 800","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06798.jpeg","c": "Last light on the tarn","l": "High Sierra","w": 1600,"h": 1066,"x": "40mm · f/9 · 1/400s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06815.jpeg","c": "Evening walk along the shore","l": "High Sierra","w": 1600,"h": 1066,"x": "35mm · f/9 · 1/100s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06868.jpeg","c": "Blue hour, waxing moon","l": "High Sierra","w": 1066,"h": 1600,"x": "28mm · f/5 · 1/20s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC08974.jpeg","c": "Snowfall in the pines","l": "High Sierra","w": 1066,"h": 1600,"x": "70mm · f/5.6 · 1/1000s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"}]},{"id": "coast","title": "California Coast","region": "Big Sur · San Diego","photos": [{"f": "DSC04163.jpeg","c": "McWay Falls","l": "Big Sur","w": 1600,"h": 1066,"x": "28mm · f/7.1 · 1/250s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC03707.jpeg","c": "Where the mountains meet the sea","l": "Big Sur","w": 1600,"h": 1066,"x": "28mm · f/8 · 1/3200s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC03995.jpeg","c": "The rope swing at sunset","l": "Big Sur","w": 1600,"h": 1066,"x": "37mm · f/4.5 · 1/2000s · ISO 100","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC03855.jpeg","c": "Lone oak over the marine layer","l": "Big Sur","w": 1600,"h": 1066,"x": "75mm · f/10 · 1/3200s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC04152.jpeg","c": "Golden haze on the ridgeline","l": "Big Sur","w": 1600,"h": 1066,"x": "28mm · f/3.2 · 1/4000s · ISO 100","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC09000.jpeg","c": "Sunset over the Pacific","l": "San Diego","w": 1066,"h": 1600,"x": "53mm · f/5 · 1/1600s · ISO 800","lens": "FE 28-70mm F3.5-5.6 OSS"}]},{"id": "morocco","title": "Morocco","region": "Erg Chebbi · Middle Atlas · Fès","photos": [{"f": "DSC01559.jpeg","c": "Caravan shadows","l": "Erg Chebbi","w": 1600,"h": 1066,"x": "28mm · f/6.3 · 1/800s · ISO 250","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC01788.jpeg","c": "Riders at first light","l": "Sahara Desert","w": 1600,"h": 1066,"x": "50mm · f/11 · 1/2000s · ISO 320","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC01612.jpeg","c": "Camels resting in the dunes","l": "Erg Chebbi","w": 1600,"h": 1066,"x": "49mm · f/2.8 · 1/2500s · ISO 250","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC01586.jpeg","c": "Sandboarding the big dune","l": "Erg Chebbi","w": 1600,"h": 1066,"x": "28mm · f/7.1 · 1/640s · ISO 250","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC01626.jpeg","c": "Eyes in crimson","l": "Sahara Desert","w": 1600,"h": 1066,"x": "45mm · f/5 · 1/800s · ISO 250","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC01690.jpeg","c": "Turquoise in the dunes","l": "Sahara Desert","w": 1600,"h": 1066,"x": "43mm · f/5 · 1/640s · ISO 250","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC01848.jpeg","c": "Barbary macaque","l": "Middle Atlas","w": 1066,"h": 1600,"x": "75mm · f/2.8 · 1/4000s · ISO 320","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC01893.jpeg","c": "The tanneries of Fès","l": "Fès","w": 1600,"h": 1066,"x": "75mm · f/5.6 · 1/5000s · ISO 500","lens": "Sony E 28-75mm F2.8-2.8"}]},{"id": "sicily-malta","title": "Sicily & Malta","region": "Taormina · Etna · Valletta · Comino","photos": [{"f": "DSC02928.jpeg","c": "Etna above the coast","l": "Taormina, Sicily","w": 1600,"h": 1066,"x": "28mm · f/6.3 · 1/4000s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02927.jpeg","c": "The snow cone from town","l": "Taormina","w": 1066,"h": 1600,"x": "59mm · f/6.3 · 1/5000s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02912.jpeg","c": "Taormina at blue hour","l": "Sicily","w": 1600,"h": 1066,"x": "35mm · f/2.8 · 1/1000s · ISO 160","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02699.jpeg","c": "Beach soccer at dusk","l": "Sicily","w": 1600,"h": 1066,"x": "28mm · f/4 · 1/500s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02532.jpeg","c": "Festival flags in the alley","l": "Palermo","w": 1066,"h": 1600,"x": "28mm · f/2.8 · 1/2000s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02940.jpeg","c": "Cefalù under the rock","l": "Sicily","w": 1600,"h": 1066,"x": "42mm · f/5.6 · 1/320s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02364.jpeg","c": "Through the rock window","l": "Malta","w": 1066,"h": 1600,"x": "28mm · f/6.3 · 1/2500s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02508.jpeg","c": "Blue Grotto from above","l": "Malta","w": 1066,"h": 1600,"x": "28mm · f/4 · 1/3200s · ISO 500","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02395.jpeg","c": "White cliffs, turquoise water","l": "Malta","w": 1600,"h": 1066,"x": "28mm · f/5.6 · 1/2500s · ISO 800","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02469.jpeg","c": "Spring above the Blue Lagoon","l": "Comino","w": 1600,"h": 1066,"x": "28mm · f/2.8 · 1/8000s · ISO 320","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02320.jpeg","c": "Valletta harbour at dusk","l": "Malta","w": 1066,"h": 1600,"x": "28mm · f/6.3 · 1/100s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"}]},{"id": "indonesia","title": "Indonesia","region": "Bali · Gili Islands · Lombok","photos": [{"f": "DSC05209.jpeg","c": "Tegalalang rice terraces","l": "Bali","w": 1600,"h": 1066,"x": "70mm · f/11 · 1/125s · ISO 640","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC05267.jpeg","c": "Terrace paths","l": "Bali","w": 1066,"h": 1600,"x": "46mm · f/4.5 · 1/4000s · ISO 800","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC05398.jpeg","c": "Grooming session","l": "Ubud Monkey Forest","w": 1600,"h": 1066,"x": "70mm · f/5.6 · 1/60s · ISO 1600","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC05658.jpeg","c": "Hidden waterfall","l": "Bali","w": 1600,"h": 1066,"x": "28mm · f/9 · 1/320s · ISO 3200","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC04956.jpeg","c": "Shade on the sand","l": "Gili Islands","w": 1066,"h": 1600,"x": "28mm · f/5 · 1/8000s · ISO 500","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC04961.jpeg","c": "Low tide at the mooring","l": "Gili Islands","w": 1600,"h": 1066,"x": "51mm · f/6.3 · 1/1000s · ISO 500","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC05069.jpeg","c": "Rinjani across the strait","l": "Lombok Strait","w": 1600,"h": 1066,"x": "70mm · f/5.6 · 1/2500s · ISO 200","lens": "FE 28-70mm F3.5-5.6 OSS"}]},{"id": "iberia","title": "Iberia","region": "Barcelona · Granada · Lisbon","photos": [{"f": "DSC09879.jpeg","c": "Sagrada Família from the Bunkers","l": "Barcelona","w": 1600,"h": 1066,"x": "75mm · f/9 · 1/320s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC09884.jpeg","c": "The city rolling to the sea","l": "Barcelona","w": 1600,"h": 1066,"x": "28mm · f/7.1 · 1/400s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02527.jpeg","c": "Murals in the old quarter","l": "Barcelona","w": 1600,"h": 1066,"x": "28mm · f/4 · 1/640s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC03527.jpeg","c": "The Alhambra before the Sierra","l": "Granada","w": 1600,"h": 1066,"x": "37mm · f/6.3 · 1/4000s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC03540.jpeg","c": "Whitewashed lanes of the Albaicín","l": "Granada","w": 1066,"h": 1600,"x": "59mm · f/6.3 · 1/2000s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC01978.jpeg","c": "Rooftops at golden hour","l": "Lisbon","w": 1600,"h": 1066,"x": "75mm · f/2.8 · 1/1600s · ISO 320","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC01977.jpeg","c": "The bridge in the distance","l": "Lisbon","w": 1066,"h": 1600,"x": "52mm · f/2.8 · 1/2500s · ISO 320","lens": "Sony E 28-75mm F2.8-2.8"}]},{"id": "old-europe","title": "Alps & Old Europe","region": "Zermatt · Budapest · Rome · Florence","photos": [{"f": "DSC00559.jpeg","c": "The Matterhorn","l": "Zermatt, Switzerland","w": 1600,"h": 1066,"x": "28mm · f/3.5 · 1/6400s · ISO 200","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC00682.jpeg","c": "The village below the peak","l": "Zermatt","w": 1600,"h": 1066,"x": "49mm · f/9 · 1/500s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC00618.jpeg","c": "Deckchairs at altitude","l": "Zermatt","w": 1066,"h": 1600,"x": "34mm · f/7.1 · 1/3200s · ISO 320","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC00073.jpeg","c": "Parliament on the Danube","l": "Budapest","w": 1600,"h": 1066,"x": "45mm · f/2.8 · 1/50s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC00167.jpeg","c": "Fisherman's Bastion","l": "Budapest","w": 1066,"h": 1600,"x": "28mm · f/4 · 1/1250s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC00174.jpeg","c": "The Danube through the arches","l": "Budapest","w": 1600,"h": 1066,"x": "28mm · f/4 · 1/1250s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02071.jpeg","c": "The Colosseum","l": "Rome","w": 1600,"h": 1066,"x": "28mm · f/6.3 · 1/2000s · ISO 640","lens": "Sony E 28-75mm F2.8-2.8"},{"f": "DSC02085.jpeg","c": "The Duomo against the sun","l": "Florence","w": 1066,"h": 1600,"x": "28mm · f/6.3 · 1/1600s · ISO 250","lens": "Sony E 28-75mm F2.8-2.8"}]},{"id": "new-york","title": "New York","region": "Manhattan · the Hudson","photos": [{"f": "DSC00556.jpeg","c": "Lower Manhattan through haze","l": "New York","w": 1600,"h": 1066,"x": "59mm · f/5.6 · 1/2500s · ISO 200","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC05963.jpeg","c": "One WTC from Chinatown","l": "New York","w": 1066,"h": 1600,"x": "67mm · f/5.6 · 1/60s · ISO 800","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC06160.jpeg","c": "Midtown at night","l": "New York","w": 1600,"h": 1066,"x": "45mm · f/4.5 · 1/13s · ISO 1000","lens": "FE 28-70mm F3.5-5.6 OSS"},{"f": "DSC00549.jpeg","c": "Sunset over the Hudson","l": "New York","w": 1600,"h": 1066,"x": "43mm · f/4.5 · 1/8000s · ISO 200","lens": "FE 28-70mm F3.5-5.6 OSS"}]}];
+
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+  /* ---------------- build the page */
+  const all = [];
+  const placesEl = document.getElementById('places');
+  const chips = document.getElementById('chips');
+  PLACES.forEach((p, pi) => {
+    const sec = document.createElement('section');
+    sec.className = 'place'; sec.id = p.id;
+    sec.innerHTML = `<div class="place-head"><span class="n">${String(pi + 1).padStart(2, '0')}</span>
+      <h2>${esc(p.title)}<span class="region">${esc(p.region)}</span></h2><span class="count">${p.photos.length} photos</span></div>`;
+    const grid = document.createElement('div'); grid.className = 'grid';
+    p.photos.forEach((ph) => {
+      const i = all.length; all.push({ ...ph, place: p.title });
+      const b = document.createElement('button');
+      b.className = 'tile'; b.dataset.i = i;
+      b.setAttribute('aria-label', `${ph.c}, ${ph.l}. Open larger.`);
+      b.innerHTML = `<span class="frame"><img src="photos/thumbs/${ph.f}" width="${ph.w}" height="${ph.h}" alt="${esc(ph.c)}" loading="lazy" decoding="async">
+        <span class="cap"><span>${esc(ph.c)}<br><small>${esc(ph.l)}</small></span><small>${esc(ph.x)}</small></span></span>`;
+      const img = b.querySelector('img');
+      const done = () => b.classList.add('loaded');
+      if (img.complete && img.naturalWidth) done(); else img.addEventListener('load', done, { once: true });
+      grid.appendChild(b);
+    });
+    sec.appendChild(grid); placesEl.appendChild(sec);
+    const a = document.createElement('a'); a.className = 'chip'; a.href = '#' + p.id; a.textContent = p.title; a.dataset.id = p.id;
+    chips.appendChild(a);
+  });
+  const continents = 4; // North America, Africa, Europe, Asia
+  document.getElementById('stats').innerHTML =
+    `<div><b>${all.length}</b><span>photos</span></div><div><b>${PLACES.length}</b><span>places</span></div><div><b>${continents}</b><span>continents</span></div>`;
+
+  /* ---------------- tiles reveal on scroll (clip from the bottom), staggered */
+  const tio = new IntersectionObserver((es) => {
+    let k = 0;
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = (k++ * 60) + 'ms';
+      e.target.classList.add('in'); tio.unobserve(e.target);
+      setTimeout(() => (e.target.style.transitionDelay = ''), 1200);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.tile').forEach((t) => (reduce ? t.classList.add('in') : tio.observe(t)));
+
+  /* ---------------- active chip follows the scroll */
+  const pill = chips.querySelector('.pill');
+  const chipEls = [...chips.querySelectorAll('.chip')];
+  let first = true;
+  const setChip = (id) => {
+    const c = chipEls.find((x) => x.dataset.id === id); if (!c) return;
+    chipEls.forEach((x) => x.setAttribute('aria-current', String(x === c)));
+    if (first) { pill.style.transition = 'none'; }
+    pill.style.width = c.offsetWidth + 'px'; pill.style.transform = `translateX(${c.offsetLeft}px)`;
+    if (first) { requestAnimationFrame(() => requestAnimationFrame(() => (pill.style.transition = ''))); first = false; }
+    const sc = chips.scrollLeft, cw = chips.clientWidth;
+    if (c.offsetLeft < sc + 20 || c.offsetLeft + c.offsetWidth > sc + cw - 20) chips.scrollTo({ left: c.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const sio = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setChip(e.target.id)), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.place').forEach((s) => sio.observe(s));
+  setChip(PLACES[0].id);
+  addEventListener('resize', () => { const c = chipEls.find((x) => x.getAttribute('aria-current') === 'true'); if (c) setChip(c.dataset.id); });
+
+  /* ================= lightbox: opens out of the thumbnail it came from ================= */
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), stage = document.getElementById('lbStage');
+  const $ = (id) => document.getElementById(id);
+  let cur = -1, opener = null, busy = false;
+
+  const fit = (ph) => {
+    const r = stage.getBoundingClientRect(), cs = getComputedStyle(stage);
+    const maxW = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const maxH = r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const s = Math.min(maxW / ph.w, maxH / ph.h, 1.25);
+    return { w: Math.round(ph.w * s), h: Math.round(ph.h * s) };
+  };
+  const fill = (i) => {
+    const ph = all[i];
+    $('lbTitle').textContent = ph.c; $('lbLoc').textContent = ph.l; $('lbPlace').textContent = ph.place;
+    $('lbExif').textContent = [ph.x, ph.lens].filter(Boolean).join('  ·  ');
+    $('lbCount').textContent = `${i + 1} / ${all.length}`;
+    const size = fit(ph); img.style.width = size.w + 'px'; img.style.height = size.h + 'px';
+    img.alt = ph.c;
+    // show the thumbnail instantly, then swap to the full-size file
+    img.src = `photos/thumbs/${ph.f}`;
+    const full = new Image(); full.src = `photos/${ph.f}`;
+    full.decode?.().then(() => { if (cur === i) img.src = full.src; }).catch(() => {});
+    [i - 1, i + 1].forEach((n) => { if (all[n]) new Image().src = `photos/${all[n].f}`; });
+  };
+  const thumbOf = (i) => document.querySelector(`.tile[data-i="${i}"] img`);
+  const flipFrom = (el, dur, ease) => {
+    const a = el.getBoundingClientRect(), b = img.getBoundingClientRect();
+    const sx = a.width / b.width, sy = a.height / b.height;
+    return img.animate(
+      [{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${sx}, ${sy})`, borderRadius: '0px' },
+       { transform: 'none', borderRadius: '2px' }],
+      { duration: dur, easing: ease });
+  };
+
+  function open(i, fromEl) {
+    if (busy) return; cur = i; opener = fromEl;
+    document.documentElement.classList.add('lb-open');
+    lb.classList.add('open'); fill(i);
+    requestAnimationFrame(() => {
+      lb.classList.add('show');
+      const t = thumbOf(i);
+      if (!reduce && t) { t.style.visibility = 'hidden'; busy = true;
+        flipFrom(t, 420, 'cubic-bezier(0.23, 1, 0.32, 1)').finished.finally(() => { t.style.visibility = ''; busy = false; }); }
+      $('lbClose').focus({ preventScroll: true });
+    });
+  }
+  function close() {
+    if (busy || !lb.classList.contains('open')) return;
+    const t = thumbOf(cur);
+    lb.classList.remove('show');
+    const end = () => { lb.classList.remove('open'); document.documentElement.classList.remove('lb-open'); img.removeAttribute('src'); if (t) t.style.visibility = ''; (opener || t?.parentElement)?.focus({ preventScroll: true }); busy = false; };
+    if (reduce || !t || !isVisible(t)) { setTimeout(end, 200); return; }
+    busy = true;
+    const a = t.getBoundingClientRect(), b = img.getBoundingClientRect();
+    t.style.visibility = 'hidden';
+    img.animate([{ transform: 'none' }, { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }],
+      { duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' }).finished.finally(() => { img.getAnimations().forEach((x) => x.cancel()); end(); });
+  }
+  const isVisible = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  function go(d) {
+    if (busy) return;
+    const n = (cur + d + all.length) % all.length;
+    cur = n; opener = document.querySelector(`.tile[data-i="${n}"]`);
+    if (reduce) { fill(n); return; }
+    img.classList.add('fade');
+    setTimeout(() => {
+      fill(n);
+      img.animate([{ transform: `translateX(${d * 24}px)`, opacity: 0, filter: 'blur(6px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }],
+        { duration: 240, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      img.classList.remove('fade');
+      // keep the grid in step so closing lands on the right photo
+      opener?.scrollIntoView({ block: 'center' });
+    }, 140);
+  }
+
+  placesEl.addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (t) open(+t.dataset.i, t); });
+  $('lbClose').addEventListener('click', close);
+  $('lbBg').addEventListener('click', close);
+  $('lbPrev').addEventListener('click', () => go(-1));
+  $('lbNext').addEventListener('click', () => go(1));
+  addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key === 'Tab') { // keep focus inside the viewer
+      const f = [$('lbClose'), $('lbPrev'), $('lbNext')]; const k = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(k + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }
+  });
+  stage.addEventListener('click', (e) => { if (e.target === stage) close(); });
+
+  /* swipe: a quick flick is enough (velocity), not just distance */
+  let sx = 0, sy = 0, st = 0, dragging = false;
+  stage.addEventListener('pointerdown', (e) => {
+    if (dragging || e.target !== img) return;
+    dragging = true; sx = e.clientX; sy = e.clientY; st = performance.now(); img.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    img.style.transform = Math.abs(dy) > Math.abs(dx) && dy > 0 ? `translateY(${dy * .6}px) scale(${1 - Math.min(dy, 300) / 1500})` : `translateX(${dx * .8}px)`;
+  });
+  const endDrag = (e) => {
+    if (!dragging) return; dragging = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy, v = Math.hypot(dx, dy) / Math.max(1, performance.now() - st);
+    img.style.transition = 'transform 220ms cubic-bezier(0.23, 1, 0.32, 1)'; img.style.transform = '';
+    setTimeout(() => (img.style.transition = ''), 230);
+    if (Math.abs(dy) > Math.abs(dx) && dy > 0 && (dy > 120 || v > 0.6)) { img.style.transition = ''; close(); }
+    else if (Math.abs(dx) > 70 || (Math.abs(dx) > 20 && v > 0.11 * 4)) go(dx < 0 ? 1 : -1);
+  };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+  addEventListener('resize', () => { if (lb.classList.contains('open')) { const s = fit(all[cur]); img.style.width = s.w + 'px'; img.style.height = s.h + 'px'; } });
+
+  /* ---------------- copy email */
+  const copy = $('copy'), lbl = copy.querySelector('.lbl'); let tm;
+  const swap = (t) => { copy.classList.add('swap'); setTimeout(() => { lbl.textContent = t; copy.classList.remove('swap'); }, 130); };
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(copy.dataset.email); } catch { location.href = 'mailto:' + copy.dataset.email; return; }
+    clearTimeout(tm); swap('Copied ✓'); tm = setTimeout(() => swap('Copy my email'), 1800);
+  });
+
+  /* ---------------- cursor: pointer + ghost suggestion (same idea as the home page) */
+  (function cursor() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.documentElement.classList.add('cursor-custom');
+    const c = document.createElement('div'); c.className = 'cur';
+    c.innerHTML = '<svg viewBox="0 0 26 26" aria-hidden="true"><path class="arrow" d="M2 2 L2 19.5 L6.6 15.2 L9.9 22.6 L13.1 21.2 L9.9 14 L16 14 Z"/><path class="spark" d="M20 1 L21.1 4.4 L24.5 5.5 L21.1 6.6 L20 10 L18.9 6.6 L15.5 5.5 L18.9 4.4 Z"/></svg>';
+    const ghost = document.createElement('div'); ghost.className = 'ghost';
+    ghost.innerHTML = '<span class="ghost-in"><span class="txt"></span><kbd>⇥</kbd></span>';
+    const txt = ghost.querySelector('.txt'); document.body.append(ghost, c);
+    const RULES = [
+      ['#lbImg', () => all[cur]?.x || null],
+      ['#lbNext', 'next()'], ['#lbPrev', 'prev()'], ['#lbClose', 'exit()'],
+      ['.tile', (el) => `view("${all[+el.dataset.i].c}")`],
+      ['.chip', (el) => 'jump --to=' + el.dataset.id],
+      ['a.back', 'cd ..'], ['a[href*="Resume"]', 'hire_nik()'], ['#copy', 'copy_email()  // confidence: 99.9%'],
+      ['a[href="index.html"]', 'cd ..'],
+      ['a, button', null],
+    ];
+    const suggest = (t) => { for (const [sel, v] of RULES) { const el = t.closest?.(sel); if (el) return { text: typeof v === 'function' ? v(el) : v }; } return null; };
+    let mx = -100, my = -100, gx = mx, gy = my, shown = false, label = '', idleT, okT, swapT;
+    const setLabel = (t) => {
+      if (t === label) return; const was = label; label = t; clearTimeout(swapT);
+      if (!t) { ghost.classList.remove('on'); return; }
+      if (was && ghost.classList.contains('on')) { ghost.classList.add('swap'); swapT = setTimeout(() => { txt.textContent = t; ghost.classList.remove('swap'); }, 90); }
+      else { txt.textContent = t; ghost.classList.add('on'); }
+    };
+    const idle = () => { clearTimeout(idleT); idleT = setTimeout(() => { if (label) return; setLabel('thinking…'); idleT = setTimeout(() => label === 'thinking…' && setLabel('suggestion: hire Nik'), 1100); }, 3500); };
+    addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY; if (!shown) { shown = true; gx = mx; gy = my; c.classList.add('on'); }
+      const s = suggest(e.target); c.classList.toggle('hot', !!s);
+      if (!ghost.classList.contains('ok')) setLabel(s && s.text ? s.text : '');
+      idle();
+    }, { passive: true });
+    addEventListener('mousedown', () => { c.classList.add('down'); if (label) { clearTimeout(okT); ghost.classList.add('ok'); setLabel('✓ accepted'); okT = setTimeout(() => ghost.classList.remove('ok'), 700); } }, { passive: true });
+    addEventListener('mouseup', () => c.classList.remove('down'), { passive: true });
+    document.addEventListener('mouseleave', () => { c.classList.remove('on'); setLabel(''); shown = false; });
+    (function loop() {
+      const k = reduce ? 1 : 0.22; gx += (mx - gx) * k; gy += (my - gy) * k;
+      c.style.transform = `translate(${mx - 2}px, ${my - 2}px)`;
+      const w = ghost.firstChild.offsetWidth, left = gx + 20 + w > innerWidth - 12 ? gx - w - 8 : gx + 20;
+      ghost.style.transform = `translate(${left}px, ${gy + 24}px)`;
+      requestAnimationFrame(loop);
+    })();
+  })();
+})();
+</script>
+</body>
+</html>
